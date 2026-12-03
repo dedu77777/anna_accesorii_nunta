@@ -17,6 +17,7 @@ if (getenv('SMTP_DSN')) $mailerConfig['transport'] = ['dsn' => getenv('SMTP_DSN'
 
 $config = [
     'id' => 'basic',
+    'language' => 'ro-MD',
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
     'container' => [

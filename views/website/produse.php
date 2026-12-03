@@ -38,7 +38,9 @@ $this->params['metaDescription'] = $categoryName !== null
     ? 'Explorează produsele din categoria ' . $categoryName . ' la Anna Accesorii Nuntă.'
     : 'Explorează colecția de accesorii pentru nuntă Anna Accesorii Nuntă: lumânări, prosoape și buchete.';
 
-if ($search !== '' || $selectedCategory > 0) {
+// Category pages are indexable; only search results, unknown categories
+// and empty listings stay out of the index.
+if ($search !== '' || ($selectedCategory > 0 && $categoryName === null) || $totalProducts === 0) {
     $this->params['robots'] = 'noindex, follow';
 }
 

@@ -88,6 +88,18 @@ class WebsiteController extends Controller
         Yii::$app->response->headers->set('Cache-Control', 'public, max-age=0, must-revalidate');
 
         $urls = [SiteSeo::url(), SiteSeo::url('/produse'), SiteSeo::url('/despre-noi')];
+
+        // Category listings that contain at least one product.
+        $categoryIds = Products::find()
+            ->select('category_id')
+            ->distinct()
+            ->where(['not', ['category_id' => null]])
+            ->orderBy(['category_id' => SORT_ASC])
+            ->column();
+
+        foreach ($categoryIds as $categoryId) {
+            $urls[] = SiteSeo::url('/produse', ['category' => (int) $categoryId]);
+        }
         $xml = ['<?xml version="1.0" encoding="UTF-8"?>',
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
 
