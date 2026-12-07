@@ -24,7 +24,12 @@ $whatsappUrl = 'https://wa.me/37369620677';
 
                 <p class="anna-footer-location">
                     <span aria-hidden="true">⌖</span>
-                    Chișinău, Moldova
+                    Strada Calea Moșilor 4, Chișinău, Moldova
+                </p>
+
+                <p class="anna-footer-location">
+                    <span aria-hidden="true">◷</span>
+                    Marți – Duminică: non-stop · Luni: închis
                 </p>
             </div>
 

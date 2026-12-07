@@ -21,11 +21,30 @@ $this->params['structuredData'] = [
     '@context' => 'https://schema.org',
     '@graph' => [
         [
-            '@type' => 'Organization',
+            // Store is a LocalBusiness subtype; keep these details identical
+            // to the Google Business Profile.
+            '@type' => 'Store',
             '@id' => SiteSeo::url('/#organization'),
             'name' => 'Anna Accesorii Nuntă',
             'url' => SiteSeo::url(),
             'logo' => SiteSeo::url('/images/anna-logo.jpg'),
+            'image' => SiteSeo::url('/images/anna-logo.jpg'),
+            'telephone' => '+37369620677',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => 'Strada Calea Moșilor 4',
+                'addressLocality' => 'Chișinău',
+                'addressCountry' => 'MD',
+            ],
+            // Open around the clock Tuesday–Sunday, closed Monday.
+            'openingHoursSpecification' => [
+                [
+                    '@type' => 'OpeningHoursSpecification',
+                    'dayOfWeek' => ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+                    'opens' => '00:00',
+                    'closes' => '23:59',
+                ],
+            ],
             'sameAs' => ['https://www.instagram.com/anna_accesorii_nunta/'],
         ],
         [
