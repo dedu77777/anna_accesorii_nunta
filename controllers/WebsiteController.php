@@ -252,9 +252,27 @@ class WebsiteController extends Controller
         return $search;
     }
 
-    public function actionDetaliiProdus(int $id): string
+    /**
+     * Removed product IDs that still receive search traffic, mapped to the
+     * current product that replaced them (the original seeded bouquets).
+     */
+    private const LEGACY_PRODUCT_REDIRECTS = [
+        1 => 12, // Buchete pentru miri și nași – model clasic
+        2 => 14, // Buchete pentru miri și nași – model auriu
+        3 => 23, // Buchete pentru miri și nași – model argintiu
+    ];
+
+    public function actionDetaliiProdus(int $id): string|Response
     {
         $product = Products::find()->with(['images', 'category'])->where(['id' => $id])->one();
+
+        if ($product == null && isset(self::LEGACY_PRODUCT_REDIRECTS[$id])) {
+            $targetId = self::LEGACY_PRODUCT_REDIRECTS[$id];
+
+            if (Products::find()->where(['id' => $targetId])->exists()) {
+                return $this->redirect('/produse/' . $targetId, 301);
+            }
+        }
 
         if ($product == null) {
             throw new \yii\web\NotFoundHttpException(
