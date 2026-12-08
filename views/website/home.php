@@ -45,7 +45,11 @@ $this->params['structuredData'] = [
                     'closes' => '23:59',
                 ],
             ],
-            'sameAs' => ['https://www.instagram.com/anna_accesorii_nunta/'],
+            'sameAs' => [
+                'https://www.instagram.com/anna_accesorii_nunta/',
+                'https://www.facebook.com/anaCatan98/',
+                'https://www.tiktok.com/@anna_acceorii_nunta',
+            ],
         ],
         [
             '@type' => 'WebSite',

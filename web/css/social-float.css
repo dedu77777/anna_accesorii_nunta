@@ -1,0 +1,66 @@
+/* ==========================================
+   FLOATING SOCIAL BUTTONS (MOBILE ONLY)
+========================================== */
+.anna-social-float {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .anna-social-float {
+        position: fixed;
+        z-index: 1000; /* below the cookie banner (1100) and cart toast */
+        right: max(14px, env(safe-area-inset-right));
+        bottom: max(18px, env(safe-area-inset-bottom));
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    /* Keep the buttons out of the way until the cookie notice is closed. */
+    body:has(.anna-cookie-banner) .anna-social-float {
+        display: none;
+    }
+
+    .anna-social-float__link {
+        display: grid;
+        place-items: center;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        color: #fff;
+        box-shadow: 0 6px 18px rgb(41 38 37 / 22%);
+        transition: transform 160ms ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .anna-social-float__link:active {
+        transform: scale(0.92);
+    }
+
+    .anna-social-float__link:focus-visible {
+        outline: 3px solid var(--anna-accent);
+        outline-offset: 3px;
+    }
+
+    .anna-social-float__link--whatsapp {
+        background: #25d366;
+    }
+
+    .anna-social-float__link--facebook {
+        background: #1877f2;
+    }
+
+    .anna-social-float__link--instagram {
+        background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+    }
+
+    .anna-social-float__link--tiktok {
+        background: #111;
+    }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    .anna-social-float__link {
+        transition: none;
+    }
+}

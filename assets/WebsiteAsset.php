@@ -21,6 +21,7 @@ class WebsiteAsset extends AssetBundle
         'css/checkout.css',
         'css/cart-toast.css',
         'css/cookie-banner.css',
+        'css/social-float.css',
     ];
 
     public $js = [

@@ -37,6 +37,8 @@ $this->beginPage();
 
 <?= $this->render('footer') ?>
 
+<?= $this->render('social-float') ?>
+
 <?php if (!Yii::$app->session->get('cookie_notice_accepted', false)): ?>
 <aside class="anna-cookie-banner" aria-labelledby="anna-cookie-title">
     <div class="anna-cookie-banner__content">
