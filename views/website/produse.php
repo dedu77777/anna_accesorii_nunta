@@ -219,10 +219,6 @@ $productPageUrl = static function (
                                     ) ?> MDL
                                 </p>
 
-                                <?php if (\app\components\Delivery::isFree((float) $product->price)): ?>
-                                    <p class="products-card-delivery">Livrare gratuită</p>
-                                <?php endif; ?>
-
                                 <!-- ADD TO CART FORM -->
 
                                 <form

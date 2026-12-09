@@ -716,15 +716,6 @@
     color: #292625;
 }
 
-/* Shown under the price for products that qualify for free delivery. */
-.home-product-delivery {
-    margin: -8px 0 12px;
-    color: #3c6b4a;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.4;
-}
-
 
 /* ==========================================
    PRODUCT DETAILS BUTTON
@@ -955,10 +946,6 @@
 
 .home-product-price {
     margin: 8px 0 4px;
-}
-
-.home-product-delivery {
-    margin: -8px 0 0;
 }
 
 /* QUANTITY AND CART SPACING */

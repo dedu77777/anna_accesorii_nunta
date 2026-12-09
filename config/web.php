@@ -30,6 +30,11 @@ $config = [
         '@npm'   => '@vendor/npm-asset',
     ],
     'components' => [
+        // Add ?v=<file time> to CSS/JS URLs so browsers fetch updated files
+        // despite the server's long cache lifetime.
+        'assetManager' => [
+            'appendTimestamp' => true,
+        ],
         'request' => [
             'cookieValidationKey' => $cookieValidationKey,
             'csrfCookie' => ['httpOnly' => true, 'sameSite' => \yii\web\Cookie::SAME_SITE_LAX, 'secure' => $secureCookies],
