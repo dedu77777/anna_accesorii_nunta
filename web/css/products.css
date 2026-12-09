@@ -221,6 +221,15 @@
     color: #292625;
 }
 
+/* Shown under the price for products that qualify for free delivery. */
+.products-card-delivery {
+    margin: -8px 0 0;
+    color: #3c6b4a;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
 /* PRODUCT DETAILS BUTTON */
 
 .products-card-button {

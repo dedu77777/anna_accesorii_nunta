@@ -136,6 +136,24 @@
     const csrfParam = cartPage.dataset.csrfParam;
     const csrfToken = cartPage.dataset.csrfToken;
 
+    // Chișinău delivery: flat fee, free from a threshold (see app\components\Delivery).
+    function updateDelivery(total) {
+        const row = cartPage.querySelector('[data-delivery]');
+        if (!row) return;
+        const fee = Number(row.dataset.deliveryFee);
+        const freeFrom = Number(row.dataset.freeFrom);
+        const isFree = total >= freeFrom;
+        const value = row.querySelector('[data-delivery-value]');
+        value.textContent = isFree ? 'Gratuit' : money(fee);
+        value.classList.toggle('is-free', isFree);
+        const hint = cartPage.querySelector('[data-delivery-hint]');
+        if (hint) {
+            hint.hidden = isFree;
+            const missing = hint.querySelector('[data-delivery-missing]');
+            if (missing) missing.textContent = money(Math.max(0, freeFrom - total));
+        }
+    }
+
     function updateSummary(data) {
         if (!Number.isInteger(data.cartCount) || data.cartCount < 0 || typeof data.total !== 'number' || !Number.isFinite(data.total)) {
             window.location.reload();
@@ -146,6 +164,7 @@
         countFields.forEach((field) => { field.textContent = String(count); });
         cartPage.querySelectorAll('[data-cart-count-label]').forEach((field) => { field.textContent = count === 1 ? 'produs' : 'produse'; });
         totalFields.forEach((field) => { field.textContent = money(total); });
+        updateDelivery(total);
         updateBadge(count);
         if (count === 0 && layout && empty) {
             layout.hidden = true;

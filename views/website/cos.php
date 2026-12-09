@@ -93,7 +93,18 @@ $this->registerCssFile('@web/css/cart.css', ['depends' => [\app\assets\WebsiteAs
                 <h2>Sumarul comenzii</h2>
                 <div class="cart-summary-row"><span>Produse</span><span data-cart-count><?= (int) $cartCount ?></span></div>
                 <div class="cart-summary-row"><span>Subtotal</span><span data-cart-total><?= number_format($total, 2, ',', ' ') ?> MDL</span></div>
-                <p class="cart-delivery-note">Detaliile și costul livrării vor fi confirmate la procesarea comenzii.</p>
+                <?php
+                $deliveryFee = \app\components\Delivery::chisinauFee((float) $total);
+                $missingForFree = \app\components\Delivery::FREE_FROM - (float) $total;
+                ?>
+                <div class="cart-summary-row" data-delivery data-delivery-fee="<?= \app\components\Delivery::CHISINAU_FEE ?>" data-free-from="<?= \app\components\Delivery::FREE_FROM ?>">
+                    <span>Livrare în Chișinău</span>
+                    <span data-delivery-value<?= $deliveryFee === 0 ? ' class="is-free"' : '' ?>><?= $deliveryFee === 0 ? 'Gratuit' : number_format($deliveryFee, 2, ',', ' ') . ' MDL' ?></span>
+                </div>
+                <p class="cart-delivery-note">
+                    <span data-delivery-hint<?= $deliveryFee === 0 ? ' hidden' : '' ?>>Mai adaugă <strong data-delivery-missing><?= number_format(max(0, $missingForFree), 2, ',', ' ') ?> MDL</strong> pentru livrare gratuită în Chișinău.</span>
+                    Ridicarea din magazin este gratuită. Livrarea în afara Chișinăului se confirmă telefonic.
+                </p>
                 <div class="cart-summary-total"><span>Total produse</span><strong data-cart-total><?= number_format($total, 2, ',', ' ') ?> MDL</strong></div>
                 <?= Html::a('Continuă spre comandă', ['/checkout/index'], ['class' => 'cart-checkout-button']) ?>
             </aside>

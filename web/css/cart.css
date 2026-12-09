@@ -94,3 +94,8 @@
 @media (prefers-reduced-motion: reduce) {
     .cart-page a, .cart-page button { transition: none; }
 }
+
+/* Delivery line in the cart summary */
+.cart-summary-row .is-free { color: #3c6b4a; font-weight: 600; }
+.cart-delivery-note [data-delivery-hint] { display: block; margin-bottom: 6px; color: #3d322c; }
+.cart-delivery-note [data-delivery-hint][hidden] { display: none; }

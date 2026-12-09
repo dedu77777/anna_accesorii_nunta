@@ -730,3 +730,9 @@
         transition: none !important;
     }
 }
+
+/* Free delivery value in the order summary */
+.checkout-summary-row .is-free {
+    color: #3c6b4a;
+    font-weight: 600;
+}

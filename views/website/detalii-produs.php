@@ -231,6 +231,32 @@ $this->params['structuredData'] = [
 
                 <div class="product-detail-line"></div>
 
+                <!-- DELIVERY -->
+
+                <h2 class="product-detail-heading">
+                    Livrare
+                </h2>
+
+                <dl class="product-detail-delivery">
+                    <?php if (\app\components\Delivery::isFree((float) $product->price)): ?>
+                        <div class="product-detail-delivery-row">
+                            <dt>În Chișinău</dt>
+                            <dd class="is-free">Gratuit</dd>
+                        </div>
+                    <?php else: ?>
+                        <div class="product-detail-delivery-row">
+                            <dt>În Chișinău</dt>
+                            <dd><?= \app\components\Delivery::CHISINAU_FEE ?> MDL</dd>
+                        </div>
+                        <div class="product-detail-delivery-row">
+                            <dt>Pentru comenzi de la <?= \app\components\Delivery::FREE_FROM ?> MDL</dt>
+                            <dd class="is-free">Gratuit</dd>
+                        </div>
+                    <?php endif; ?>
+                </dl>
+
+                <div class="product-detail-line"></div>
+
                 <!-- ADD TO CART FORM -->
 
                 <form

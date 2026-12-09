@@ -208,6 +208,46 @@
     line-height: 1.85;
 }
 
+/* Delivery terms: a small bordered table, label left, value right. */
+.product-detail-delivery {
+    max-width: 440px;
+    margin: 0;
+    padding: 0 18px;
+    border: 1px solid #e3d9cf;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.product-detail-delivery-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+}
+
+.product-detail-delivery-row + .product-detail-delivery-row {
+    border-top: 1px solid #efe8e1;
+}
+
+.product-detail-delivery dt {
+    color: #3d322c;
+}
+
+.product-detail-delivery dd {
+    margin: 0;
+    color: #3d322c;
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.product-detail-delivery dd.is-free {
+    color: #3c6b4a;
+}
+
 /* ==========================================
    ADD TO CART FORM
 ========================================== */

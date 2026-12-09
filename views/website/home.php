@@ -394,6 +394,10 @@ $this->params['structuredData'] = [
                                     <?= number_format((float) $product->price, 0, ',', ' ') ?> MDL
                                 </p>
 
+                                <?php if (\app\components\Delivery::isFree((float) $product->price)): ?>
+                                    <p class="home-product-delivery">Livrare gratuită</p>
+                                <?php endif; ?>
+
                                 <!-- ADD TO CART FORM -->
 
                                 <form

@@ -122,18 +122,30 @@ $productCount = 0;
                         <span><?= number_format($total, 2, ',', ' ') ?> MDL</span>
                     </div>
 
-                    <div class="checkout-summary-row">
-                        <span>Livrare</span>
-                        <span>Se confirmă telefonic</span>
+                    <?php
+                    $homeDeliveryFee = \app\components\Delivery::chisinauFee($total);
+                    $isHomeDelivery = $form->delivery_method === 'home_delivery';
+                    $deliveryFee = $isHomeDelivery ? $homeDeliveryFee : 0;
+                    ?>
+
+                    <div class="checkout-summary-row"
+                         data-checkout-delivery
+                         data-home-fee="<?= $homeDeliveryFee ?>"
+                         data-subtotal="<?= Html::encode(number_format($total, 2, '.', '')) ?>">
+                        <span data-delivery-label><?= $isHomeDelivery ? 'Livrare în Chișinău' : 'Ridicare din magazin' ?></span>
+                        <span data-delivery-value<?= $deliveryFee === 0 ? ' class="is-free"' : '' ?>>
+                            <?= $deliveryFee === 0 ? 'Gratuit' : number_format($deliveryFee, 2, ',', ' ') . ' MDL' ?>
+                        </span>
                     </div>
 
                     <div class="checkout-summary-total">
-                        <strong>Total produse</strong>
-                        <strong><?= number_format($total, 2, ',', ' ') ?> MDL</strong>
+                        <strong>Total</strong>
+                        <strong data-checkout-total><?= number_format($total + $deliveryFee, 2, ',', ' ') ?> MDL</strong>
                     </div>
 
                     <p class="checkout-total-note">
-                        Eventualele costuri de livrare vor fi comunicate înainte de confirmarea comenzii.
+                        Livrare în Chișinău: <?= \app\components\Delivery::CHISINAU_FEE ?> MDL, gratuită pentru comenzi de la <?= \app\components\Delivery::FREE_FROM ?> MDL.
+                        Livrarea în afara Chișinăului se confirmă telefonic.
                     </p>
 
                 </div>
@@ -536,7 +548,33 @@ $js = <<<'JS'
             addressInput.required = requiresAddress;
             addressInput.disabled = !requiresAddress;
         }
+
+        syncDeliveryCost(requiresAddress);
     };
+
+    // Update the delivery line and total in the order summary.
+    const deliveryRow = document.querySelector('[data-checkout-delivery]');
+    const totalField = document.querySelector('[data-checkout-total]');
+    const moneyFormat = new Intl.NumberFormat('ro-MD', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+    function syncDeliveryCost(isHomeDelivery) {
+        if (!deliveryRow || !totalField) {
+            return;
+        }
+
+        const subtotal = Number(deliveryRow.dataset.subtotal);
+        const fee = isHomeDelivery ? Number(deliveryRow.dataset.homeFee) : 0;
+        const label = deliveryRow.querySelector('[data-delivery-label]');
+        const value = deliveryRow.querySelector('[data-delivery-value]');
+
+        label.textContent = isHomeDelivery ? 'Livrare în Chișinău' : 'Ridicare din magazin';
+        value.textContent = fee === 0 ? 'Gratuit' : `${moneyFormat.format(fee)} MDL`;
+        value.classList.toggle('is-free', fee === 0);
+        totalField.textContent = `${moneyFormat.format(subtotal + fee)} MDL`;
+    }
 
     deliveryInputs.forEach(input => {
         input.addEventListener('change', syncDelivery);
